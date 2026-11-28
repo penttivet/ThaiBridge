@@ -284,7 +284,7 @@ def translate():
             timeout=30
         )
         if r.status_code != 200:
-            return jsonify({'error': 'Translation failed'}), 500
+            return jsonify({'error': 'Translation failed (Claude ' + str(r.status_code) + '): ' + r.text[:300]}), 500
         translation = r.json()['content'][0]['text'].strip()
         return jsonify({'translation': translation})
     except Exception as e:
